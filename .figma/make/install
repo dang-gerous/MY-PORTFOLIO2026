@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+# The repository documents npm and does not ship a lockfile.
+exec npm install --no-package-lock

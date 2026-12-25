@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Keep production artifacts separate from Vite's source and public assets.
+npm run build
+[[ -f dist/index.html ]] || {
+  echo "Expected Vite's built entrypoint at dist/index.html" >&2
+  exit 1
+}
+exec figma make deploy --build-dir dist
