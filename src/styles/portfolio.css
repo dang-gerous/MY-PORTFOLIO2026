@@ -196,34 +196,41 @@ html {
   gap: 5%;
   padding: clamp(72px,7vw,96px) 0;
 }
+.intro {
+  min-width: 0;
+  text-align: center;
+  font-kerning: normal;
+}
 .masthead h1 {
-  font-size: clamp(56px,7.25vw,90px);
+  font-size: clamp(52px,6.8vw,86px);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -.065em;
+  line-height: 1.2;
+  letter-spacing: -.045em;
   white-space: nowrap;
 }
 .masthead em {
   position: relative;
   display: inline-block;
-  font: 500 1.12em/1 'Caveat', cursive;
-  letter-spacing: -.035em;
+  font: 600 1.17em/1 'Caveat', cursive;
+  letter-spacing: -.012em;
+  transform: rotate(-3deg);
 }
 .masthead em svg {
   position: absolute;
-  width: 104%;
-  bottom: -12%;
-  left: 0;
-  height: 14%;
+  width: 96%;
+  bottom: -.14em;
+  left: 2%;
+  height: .13em;
 }
 .intro p {
-  max-width: 480px;
-  margin: 23px 0 30px;
+  max-width: 42ch;
+  margin: clamp(28px,3vw,38px) auto 28px;
+  text-wrap: balance;
   color: var(--muted);
   font-size: clamp(19px,1.75vw,23px);
   line-height: 1.55;
 }
-.intro-links { gap: 26px; }
+.intro-links { justify-content: center; gap: 30px; }
 .intro-links a,.socials a { gap: 7px; font-weight: 600; }
 .intro-links svg:last-child { color: var(--red); }
 .portrait {
@@ -249,7 +256,7 @@ html {
   border-inline: 2px dashed #c6b78e80;
 }
 .portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.portrait figcaption { text-align: center; font: 500 24px/2.1 'Caveat',cursive; }
+.portrait figcaption { text-align: center; font: 500 25px/2.1 'Caveat',cursive; letter-spacing: .015em; }
 .smile {
   position: absolute;
   width: 25%;
@@ -780,10 +787,11 @@ html {
   .portfolio footer { margin-inline: 20px; }
   .nav-inner { height: 56px; }
   .masthead,.about-grid,.game-layout { grid-template-columns: minmax(0,1fr); gap: 42px; }
-  .masthead { padding: 55px 0 42px; }
+  .masthead { padding: 55px 0 42px; gap: 56px; }
   .masthead h1 { font-size: clamp(36px,12vw,70px); }
-  .intro p { margin: 18px 0 22px; font-size: 18px; }
-  .intro-links { gap: 15px; font-size: 15px; }
+  .intro p { margin: 26px auto 22px; font-size: 18px; }
+  .intro-links { gap: clamp(10px,4vw,24px); font-size: 15px; }
+  .intro-links svg:last-child { display: none; }
   .intro-links a { gap: 4px; }
   .portrait { width: min(66%,250px); padding: 9px 9px 0; }
   .portrait figcaption { font-size: 20px; }

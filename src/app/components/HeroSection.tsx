@@ -110,7 +110,11 @@ export function HeroSection({ track }: { track: number }) {
     <section id="hero" style={{scrollMarginTop:72}}>
       <header className="masthead">
         <div className="intro">
-          <h1>Hey, I’m <em>Đăng<svg aria-hidden="true" viewBox="0 0 200 16" fill="none" preserveAspectRatio="none"><path d="M4 12Q78 -2 196 6Q119 5 52 14" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg></em>.</h1>
+          <h1>Hey, I’m <em>Đăng.
+            <svg aria-hidden="true" viewBox="0 0 200 16" fill="currentColor" preserveAspectRatio="none">
+              <path d="M2 12C48 2 130 -3 196 6Q201 8 195 9C126 5 68 8 5 15Q0 15 2 12Z"/>
+            </svg>
+          </em></h1>
           <p>I’m a CS student in Hanoi. I build things for fun, out of curiosity, and sometimes because I can’t sleep.</p>
           <div className="row intro-links">
             <a href={SOCIALS.GitHub} target="_blank" rel="noreferrer"><Github size={18}/>GitHub<ArrowUpRight size={14}/></a>
