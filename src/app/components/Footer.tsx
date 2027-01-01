@@ -28,10 +28,10 @@ export function Footer() {
         {/* Branding */}
         <div>
           <div style={{ fontWeight: 800, fontSize: '1.6rem', letterSpacing: '-1px', marginBottom: '8px' }}>
-            PKD<span style={{ color: ACCENT }}>.</span>
+            DANGCUA<span style={{ color: ACCENT }}>.</span>
           </div>
           <p style={{ fontSize: '0.85rem', color: textMuted, maxWidth: '260px', lineHeight: 1.6 }}>
-            CS student, builder, and occasional dancer/baller from Vietnam.
+            CS student, builder, and occasional baller from Vietnam.
           </p>
         </div>
 
