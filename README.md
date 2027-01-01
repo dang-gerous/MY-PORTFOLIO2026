@@ -13,7 +13,7 @@ This is my personal portfolio—built to impress recruiters, flex on my friends,
 * **Floating Music Box:** A bottom-left audio player in case scrolling in silence gets too awkward.
 * **Contact & Donate:** Ways to reach me if you have a job offer, a cool idea, or free coffee.
 
-## 🛠️ Tech Stack (Who’s Responsible for What)
+## 🛠️ Tech Stack
 * **React 18 + TypeScript** – Doing the heavy lifting across the entire site: Bento grid, sticky NavBar with live search, swipeable photo cards, and `ThemeContext` for Light/Dark mode.
 * **Vite 6** – Bundling and serving everything fast before my attention span runs out.
 * **Motion (`motion/react`)** – Spring animations for the **Skateboard Timeline** and the shimmering progress bar on the **StudyMate** card.
