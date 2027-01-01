@@ -9,66 +9,28 @@ const MAX_ANGLE = 42;
 export function PullCord() {
   const { theme, toggle } = useTheme();
   const [angle, setAngle] = useState(0);
-  const [cordLen, setCordLen] = useState(CORD_REST);
-  const [showHint, setShowHint] = useState(false);
-
+  const [pulled, pull] = useState(false);
+  const timer = useRef<number>();
   const mountRef = useRef<HTMLDivElement>(null);
-  const angleRef = useRef(0);
-  const targetAngleRef = useRef(0);
-  const cordRef = useRef(CORD_REST);
-  const cordTargetRef = useRef(CORD_REST);
-  const rafRef = useRef(0);
-
   useEffect(() => {
-    const onMouseMove = (e: MouseEvent) => {
-      if (!mountRef.current) return;
+    const move = (e:MouseEvent) => {
+      if (!mountRef.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const rect = mountRef.current.getBoundingClientRect();
-      const mx = rect.left + rect.width / 2;
-      const my = rect.top + rect.height / 2;
-      const dx = e.clientX - mx;
-      const dy = e.clientY - my;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < SWING_RADIUS) {
-        const inf = Math.pow(1 - dist / SWING_RADIUS, 0.5);
-        targetAngleRef.current = (dx / SWING_RADIUS) * MAX_ANGLE * inf;
-      } else {
-        targetAngleRef.current = 0;
-      }
+      const dx = e.clientX - rect.left - rect.width / 2;
+      const distance = Math.hypot(dx,e.clientY-rect.top);
+      setAngle(dx / SWING_RADIUS * MAX_ANGLE * Math.sqrt(Math.max(0,1-distance/SWING_RADIUS)));
     };
-
-    const tick = () => {
-      // angle lerp
-      angleRef.current += (targetAngleRef.current - angleRef.current) * 0.1;
-      setAngle(angleRef.current);
-      // cord length lerp
-      cordRef.current += (cordTargetRef.current - cordRef.current) * 0.13;
-      setCordLen(cordRef.current);
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
+    window.addEventListener('mousemove',move);
+    return () => { window.removeEventListener('mousemove',move); clearTimeout(timer.current); };
+  },[]);
   const handleClick = () => {
-    cordTargetRef.current = CORD_PULLED;
     toggle();
-    setTimeout(() => { cordTargetRef.current = CORD_REST; }, 320);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    pull(true); clearTimeout(timer.current);
+    timer.current=window.setTimeout(()=>pull(false),300);
   };
-
-  const isOn = theme.isDark;
-
-  // SVG total height = cord + bulb body
-  const BULB_H = 54;
-  const svgH = cordLen + BULB_H;
-  const CX = 19; // horizontal center of SVG (width=38)
-
   return (
-    <div style={{ position: 'fixed', right: 28, top: 56, zIndex: 300, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+    <div style={{ position: 'fixed', right: 28, top: 66, zIndex: 300, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
 
       {/* Fixed ceiling mount */}
       <div ref={mountRef} style={{ position: 'relative', zIndex: 2 }}>
@@ -84,48 +46,33 @@ export function PullCord() {
         <div style={{ width: 6, height: 6, background: '#5e5e5e', borderRadius: '0 0 3px 3px', margin: '0 auto' }} />
       </div>
 
-      {/* Rotating assembly — single SVG so cord is always intact */}
-      <div
-        onClick={handleClick}
-        onMouseEnter={() => setShowHint(true)}
-        onMouseLeave={() => setShowHint(false)}
-        style={{
-          transformOrigin: 'top center',
-          transform: `rotate(${angle}deg)`,
-          cursor: 'pointer',
-          willChange: 'transform',
-          marginTop: -3, // overlap mount nub to eliminate gap
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-        }}
-      >
+      <button type="button" aria-label="Toggle dark mode" aria-pressed={theme.isDark} title="Toggle dark mode" onClick={handleClick}
+        style={{transformOrigin:'top center', transform:`rotate(${angle}deg)`, transition:'transform .32s ease-out', marginTop:-3}}>
+        <Bulb cordLen={pulled?CORD_PULLED:CORD_REST}/>
+      </button>
+    </div>
+  );
+}
+export function PixelToggle() {
+  const {theme,toggle}=useTheme();
+  return <button type="button" aria-label="Toggle dark mode" aria-pressed={theme.isDark} onClick={toggle}><Bulb cordLen={0}/></button>;
+}
+function Bulb({cordLen}:{cordLen:number}) {
+  const isOn=useTheme().theme.isDark;
+  const CX=19, svgH=cordLen+42;
+  return (
         <svg
           width={38}
-          height={svgH}
+          height={svgH} aria-hidden="true"
           viewBox={`0 0 38 ${svgH}`}
-          style={{ display: 'block', overflow: 'visible' }}
+          style={{ display: 'block', overflow: 'visible', filter: isOn ? 'drop-shadow(0 0 9px #ffd60099)' : undefined }}
         >
-          <defs>
-            {/* Square source → blocky halo matches pixel aesthetic */}
-            <filter id="pxGlow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="8" result="b" />
-              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
-
           {/* ── Pixel cord ── alternating dark/medium segments */}
           {Array.from({ length: Math.ceil(cordLen / 4) }).map((_, i) => (
             <rect key={i} x={CX - 2} y={i * 4} width={4}
               height={Math.min(4, cordLen - i * 4)}
               fill={i % 2 === 0 ? '#6e6e6e' : '#4a4a4a'} />
           ))}
-
-          {/* ── Square glow halo (on state) ── */}
-          {isOn && (
-            <rect x={CX - 18} y={cordLen + 14} width={36} height={28}
-              fill="#FFD600" opacity={0.35} filter="url(#pxGlow)" />
-          )}
 
           {/* ── Striped metal socket ── black outline + 6 alternating stripe rows */}
           {/* Top border */}
@@ -189,23 +136,5 @@ export function PullCord() {
           <rect x={18} y={cordLen + 28} width={2} height={2}
             fill={isOn ? '#FFF9C4' : '#777'} style={{ transition: 'fill 0.35s' }} />
         </svg>
-      </div>
-
-      {/* Tooltip */}
-      {showHint && (
-        <div style={{
-          position: 'absolute', right: 50, top: 60,
-          background: theme.isDark ? '#F9F8F3' : '#13101C',
-          color: theme.isDark ? '#13101C' : '#F9F8F3',
-          padding: '5px 10px', borderRadius: '6px',
-          fontSize: '0.68rem', fontWeight: 700, whiteSpace: 'nowrap',
-          fontFamily: "'Space Grotesk', sans-serif",
-          boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
-          pointerEvents: 'none', letterSpacing: '0.05em',
-        }}>
-          {isOn ? '☀️ Light mode' : '🌙 Dark mode'}
-        </div>
-      )}
-    </div>
   );
 }

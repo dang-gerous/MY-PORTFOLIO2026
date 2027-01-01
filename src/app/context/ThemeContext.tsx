@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
 export interface Theme {
   bg: string;
@@ -29,10 +29,10 @@ const dark: Theme = {
   card: '#1d1929',
   profileCard: '#241f35',
   text: '#F9F8F3',
-  muted: 'rgba(249,248,243,0.45)',
-  border: 'rgba(249,248,243,0.15)',
-  shadow: (color = '#C62828') => `4px 4px 0 ${color === '#13101C' ? 'rgba(198,40,40,0.45)' : color}`,
-  accent: '#C62828',
+  muted: 'rgba(249,248,243,0.72)',
+  border: 'rgba(249,248,243,0.22)',
+  shadow: (color = '#070510') => `4px 4px 0 ${color}`,
+  accent: '#ff8585',
   isDark: true,
 };
 
@@ -44,9 +44,20 @@ interface Ctx {
 const ThemeCtx = createContext<Ctx>({ theme: light, toggle: () => {} });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pkd-theme');
+      if (saved) return saved === 'dark';
+    } catch { /* Storage may be unavailable in embeds. */ }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+  const theme = isDark ? dark : light;
+  useEffect(() => {
+    try { localStorage.setItem('pkd-theme', isDark ? 'dark' : 'light'); } catch { /* Session only */ }
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  }, [isDark]);
   return (
-    <ThemeCtx.Provider value={{ theme: isDark ? dark : light, toggle: () => setIsDark(d => !d) }}>
+    <ThemeCtx.Provider value={{ theme, toggle: () => setIsDark(d => !d) }}>
       {children}
     </ThemeCtx.Provider>
   );

@@ -1,7 +1,7 @@
 {
   "description": "Provides a live preview of the selected app, helping teams verify that its existing pages and assets load correctly and identify deployment blockers.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

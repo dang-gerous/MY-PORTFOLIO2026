@@ -1,146 +1,44 @@
-import { useRef, useState, useEffect } from 'react';
-import { useTheme } from '../context/ThemeContext';
+import { useRef, useState } from 'react';
+import { ChevronDown, ChevronUp, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import { PLAYLIST } from '../content';
 
-// Google Drive audio — direct streaming URL
-const AUDIO_SRC = '/03. Wtf Bby I_m Lit.m4a';
+function time(s: number) {
+  return Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '--:--';
+}
 
-export function AudioPlayer() {
-  const { theme } = useTheme();
-  const audioRef = useRef<HTMLAudioElement>(null);
+export function AudioPlayer({ index, select }: { index: number; select: (index: number) => void }) {
+  const ref = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [hov, setHov] = useState(false);
-  const rafRef = useRef<number>(0);
-
-  const togglePlay = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (playing) {
-      audio.pause();
-      setPlaying(false);
-    } else {
-      try {
-        await audio.play();
-        setPlaying(true);
-      } catch {
-        setPlaying(false);
-      }
-    }
+  const [open, setOpen] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [duration, setDuration] = useState(NaN);
+  const [failed, setFailed] = useState(false);
+  const track = PLAYLIST[index];
+  const play = () => ref.current?.play().catch(error => { if (error.name !== 'AbortError') setFailed(true); });
+  const advance = useRef(false);
+  const change = (by: number) => {
+    const next = (index + by + PLAYLIST.length) % PLAYLIST.length;
+    advance.current = true;
+    select(next);
+    setElapsed(0); setDuration(NaN); setFailed(false);
   };
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const onEnded = () => { setPlaying(false); setProgress(0); };
-    const onTimeUpdate = () => {
-      if (audio.duration) setProgress(audio.currentTime / audio.duration);
-    };
-    audio.addEventListener('ended', onEnded);
-    audio.addEventListener('timeupdate', onTimeUpdate);
-    return () => {
-      audio.removeEventListener('ended', onEnded);
-      audio.removeEventListener('timeupdate', onTimeUpdate);
-      cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
-  const circumference = 2 * Math.PI * 16;
-
-  return (
-    <div style={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: 10,
-      padding: '8px 14px 8px 8px',
-      background: theme.card,
-      border: `2px solid ${theme.border}`,
-      boxShadow: playing
-        ? `3px 3px 0 #C62828`
-        : `2px 2px 0 ${theme.border}`,
-      borderRadius: 40,
-      transition: 'box-shadow 0.2s ease, border-color 0.35s',
-      userSelect: 'none',
-    }}>
-      <audio ref={audioRef} src={AUDIO_SRC} preload="none" />
-
-      {/* Circular progress + play button */}
-      <button
-        onClick={togglePlay}
-        onMouseEnter={() => setHov(true)}
-        onMouseLeave={() => setHov(false)}
-        title={playing ? 'Pause' : 'Play'}
-        style={{
-          position: 'relative',
-          width: 40, height: 40,
-          background: 'none', border: 'none',
-          cursor: 'pointer', padding: 0,
-          flexShrink: 0,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}
-      >
-        <svg width={40} height={40} style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
-          {/* Track */}
-          <circle cx={20} cy={20} r={16} fill="none" stroke={theme.isDark ? 'rgba(249,248,243,0.1)' : 'rgba(19,16,28,0.1)'} strokeWidth={3} />
-          {/* Progress arc */}
-          {playing && (
-            <circle
-              cx={20} cy={20} r={16}
-              fill="none"
-              stroke="#C62828"
-              strokeWidth={3}
-              strokeDasharray={circumference}
-              strokeDashoffset={circumference * (1 - progress)}
-              strokeLinecap="round"
-              style={{ transition: 'stroke-dashoffset 0.3s linear' }}
-            />
-          )}
-        </svg>
-
-        {/* Icon in center */}
-        <div style={{
-          width: 28, height: 28,
-          background: hov ? theme.text : (playing ? '#C62828' : theme.text),
-          borderRadius: '50%',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          transition: 'background 0.15s ease',
-          zIndex: 1,
-        }}>
-          {playing ? (
-            /* Pause icon */
-            <svg width={10} height={12} viewBox="0 0 10 12" fill="none">
-              <rect x={0} y={0} width={3.5} height={12} rx={1.5} fill={theme.bg} />
-              <rect x={6.5} y={0} width={3.5} height={12} rx={1.5} fill={theme.bg} />
-            </svg>
-          ) : (
-            /* Play icon — slightly offset right to look centered */
-            <svg width={10} height={12} viewBox="0 0 10 12" fill="none" style={{ marginLeft: 1 }}>
-              <path d="M0 0L10 6L0 12V0Z" fill={theme.bg} />
-            </svg>
-          )}
-        </div>
-      </button>
-
-      {/* Label */}
-      <div>
-        <div style={{
-          fontFamily: "'Space Grotesk', sans-serif",
-          fontSize: '0.72rem', fontWeight: 700,
-          color: theme.text,
-          lineHeight: 1.2,
-          transition: 'color 0.35s',
-        }}>
-          {playing ? 'Now Playing' : 'My Playlist'}
-        </div>
-        <div style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: '0.6rem', color: theme.muted,
-          lineHeight: 1,
-          marginTop: 2,
-          transition: 'color 0.35s',
-        }}>
-          {playing ? '♪ vibing...' : 'tap to play'}
-        </div>
+  return <aside className="music paper" aria-label="My playlist">
+    <audio ref={ref} src={track.src} preload="metadata" muted={muted}
+      onLoadStart={() => { if (advance.current) { advance.current = false; play(); } }}
+      onPlaying={() => { setPlaying(true); setFailed(false); }} onPause={() => setPlaying(false)}
+      onTimeUpdate={e => setElapsed(e.currentTarget.currentTime)} onDurationChange={e => setDuration(e.currentTarget.duration)}
+      onEnded={() => { if (PLAYLIST.length > 1) change(1); else setElapsed(0); }} onError={() => setFailed(true)}/>
+    {open && <div className="player-details">
+      <strong>{track.title}</strong><small>{track.artist}</small>
+      <input type="range" aria-label="Seek" min={0} max={duration || 1} step="0.1" value={elapsed} onChange={e => { if (ref.current) ref.current.currentTime = Number(e.target.value); }}/>
+      <div className="row"><small>{time(elapsed)} / {time(duration)}</small>
+        {PLAYLIST.length > 1 && <><button aria-label="Previous track" onClick={() => change(-1)}><SkipBack size={16}/></button><button aria-label="Next track" onClick={() => change(1)}><SkipForward size={16}/></button></>}
+        <button aria-label={muted ? 'Unmute' : 'Mute'} onClick={() => setMuted(!muted)}>{muted ? <VolumeX size={17}/> : <Volume2 size={17}/>}</button>
       </div>
-    </div>
-  );
+    </div>}
+    <div className="player-base"><button aria-label={playing ? 'Pause music' : 'Play music'} className="disc" style={{ background: `conic-gradient(var(--red) ${(elapsed / duration || 0) * 360}deg, var(--line) 0)` }} onClick={() => playing ? ref.current?.pause() : play()}>
+      {playing ? <Pause size={16} fill="currentColor"/> : <Play size={16} fill="currentColor"/>}
+    </button><button aria-expanded={open} onClick={() => setOpen(!open)}><span>{playing ? 'Now playing' : 'My Playlist'}<small>{failed ? 'Unable to play' : playing ? track.title : 'Tap to play'}</small></span>{open ? <ChevronDown size={16}/> : <ChevronUp size={16}/>}</button></div>
+  </aside>;
 }

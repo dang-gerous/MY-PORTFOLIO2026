@@ -1,13 +1,13 @@
 import { Github, Linkedin, Facebook } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
-const ACCENT = '#C62828';
+const ACCENT = '#ff8585';
 
 export function Footer() {
   const { theme } = useTheme();
   const footerBg = theme.isDark ? '#0d0b14' : '#13101C';
-  const textFaint = 'rgba(249,248,243,0.35)';
-  const textMuted = 'rgba(249,248,243,0.5)';
+  const textFaint = 'rgba(249,248,243,0.72)';
+  const textMuted = 'rgba(249,248,243,0.78)';
   const borderFaint = 'rgba(249,248,243,0.1)';
   const iconMuted = 'rgba(249,248,243,0.7)';
   const iconBorder = 'rgba(249,248,243,0.2)';
@@ -17,8 +17,8 @@ export function Footer() {
       borderTop: `2px solid ${theme.border}`,
       backgroundColor: footerBg,
       color: '#F9F8F3',
-      padding: '48px 40px 32px',
-      fontFamily: "'Space Grotesk', sans-serif",
+      padding: '48px 28px 96px',
+      fontFamily: "'Bricolage Grotesque', sans-serif",
       transition: 'background-color 0.35s, border-color 0.35s',
     }}>
       <div style={{
@@ -47,7 +47,7 @@ export function Footer() {
               { href: 'https://www.linkedin.com/in/phan-khanh-dang-54a7703a5/', icon: Linkedin, label: 'LinkedIn' },
               { href: 'https://www.facebook.com/phan.khanh.ang.101587/', icon: Facebook, label: 'Facebook' },
             ].map(({ href, icon: Icon, label }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" title={label}
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
                 style={{
                   width: '40px', height: '40px',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -82,7 +82,7 @@ export function Footer() {
         alignItems: 'center', flexWrap: 'wrap', gap: '8px',
         fontSize: '0.78rem', color: textFaint,
       }}>
-        <span>© 2026 Phan Khanh Dang. All rights reserved.</span>
+        <span>© 2026 Phan Khánh Đăng. All rights reserved.</span>
         <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>
           Made with <span style={{ color: ACCENT }}>❤️</span> & ☕️
         </span>

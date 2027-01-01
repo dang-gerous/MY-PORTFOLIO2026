@@ -5,6 +5,7 @@ import { HeroSection } from './components/HeroSection';
 import { TimelineSection } from './components/TimelineSection';
 import { WorkSection } from './components/WorkSection';
 import { PongSection } from './components/PongSection';
+import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { PullCord } from './components/PullCord';
 import { AudioPlayer } from './components/AudioPlayer';
@@ -42,10 +43,10 @@ function BackToTop() {
 
   return (
     <button
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0 })}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
-      title="Back to top"
+      aria-label="Back to top"
       style={{
         position: 'fixed',
         bottom: 28,
@@ -77,63 +78,27 @@ function AppInner() {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
 
-  // Set favicon dynamically
-  useEffect(() => {
-    const existing = document.querySelector("link[rel='icon']") as HTMLLinkElement | null;
-    const link = existing ?? document.createElement('link');
-    link.rel = 'icon';
-    link.type = 'image/png';
-    link.href = 'https://drive.google.com/uc?export=view&id=1pors27F1PHFhl7SRKyf8nYgg9-LvFCjf';
-    if (!existing) document.head.appendChild(link);
-  }, []);
-
-  return (
-    <div style={{
-      fontFamily: "'Space Grotesk', sans-serif",
-      backgroundColor: theme.bg,
-      color: theme.text,
-      minHeight: '100vh',
-      transition: 'background-color 0.35s ease, color 0.35s ease',
-    }}>
-      <NavBar />
-      <PullCord />
-
-      {/* Floating audio player — bottom left */}
-      <div style={{
-        position: 'fixed',
-        bottom: 28,
-        left: isMobile ? 16 : 28,
-        zIndex: 200,
-      }}>
-        <AudioPlayer />
-      </div>
-
-      <BackToTop />
-
-      <main style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        padding: isMobile ? '0 16px' : '0 40px',
-        boxSizing: 'border-box',
-      }}>
-        <section id="hero-wrapper" style={{ scrollMarginTop: 56 }}>
-          <HeroSection />
-        </section>
-        <Divider />
-        <section id="sub-hero" style={{ scrollMarginTop: 56 }}>
-          <TimelineSection />
-        </section>
-        <Divider />
-        <section id="projects" style={{ scrollMarginTop: 56 }}>
-          <WorkSection />
-        </section>
-        <Divider />
-        <PongSection />
-      </main>
-
-      <Footer />
-    </div>
-  );
+  const compact = useIsMobile(1320);
+  const [track,select]=useState(0);
+  const [playing,setPlaying]=useState(false);
+  const [vectors,setVectors]=useState(false);
+  const math={vectors,toggle:()=>setVectors(v=>!v)};
+  const hide=isMobile && playing;
+  return <div className="portfolio" data-dark={theme.isDark} style={{
+    '--paper':theme.bg,'--ink':theme.text,'--card':theme.card,'--red':theme.accent,
+    '--muted':theme.muted,'--line':theme.border,'--hard':theme.shadow(),
+  } as React.CSSProperties}>
+    <NavBar/>{!compact && <PullCord/>}
+    <div hidden={hide}><AudioPlayer index={track} select={select}/><BackToTop/></div>
+    <main>
+      <HeroSection track={track}/><Divider/>
+      <TimelineSection/><Divider/>
+      <WorkSection {...math}/><Divider/>
+      <PongSection {...math} onActive={setPlaying}/><Divider/>
+      <ContactSection/>
+    </main>
+    <Footer/>
+  </div>;
 }
 
 export default function App() {
