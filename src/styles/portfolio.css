@@ -203,11 +203,16 @@ html {
   letter-spacing: -.065em;
   white-space: nowrap;
 }
-.masthead em { position: relative; }
+.masthead em {
+  position: relative;
+  display: inline-block;
+  font: 500 1.12em/1 'Caveat', cursive;
+  letter-spacing: -.035em;
+}
 .masthead em svg {
   position: absolute;
   width: 104%;
-  bottom: -1%;
+  bottom: -12%;
   left: 0;
   height: 14%;
 }
@@ -243,7 +248,7 @@ html {
   transform: rotate(-10deg);
   border-inline: 2px dashed #c6b78e80;
 }
-.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(.72); }
+.portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .portrait figcaption { text-align: center; font: 500 24px/2.1 'Caveat',cursive; }
 .smile {
   position: absolute;
