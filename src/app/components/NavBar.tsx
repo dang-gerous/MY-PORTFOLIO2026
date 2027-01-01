@@ -18,7 +18,7 @@ const ALL_ITEMS = [
   { label: 'Basketball & coffee', id: 'about' },
   { label: 'Experiments', id: 'experiments' },
   { label: 'Playground — Circular Pong vs DangBot', id: 'game' },
-  { label: 'Contact — Email, Facebook, Discord & LinkedIn internships', id: 'contact' },
+  { label: 'Contact — Email, Facebook, Discord & LinkedIn internships and offers', id: 'contact' },
   ...experiments.map(({title}) => ({label: title, id: 'experiments'})),
   ...INTERESTS.map(label => ({ label: `Hobbies: ${label}`, id: 'about' })),
   ...SKILL_CATEGORIES.flatMap(cat => cat.skills.map(skill => ({ label: `Skill: ${skill}`, id: 'skills' }))),
