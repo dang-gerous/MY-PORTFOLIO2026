@@ -3,8 +3,8 @@ import { useTheme } from '../context/ThemeContext';
 
 const CORD_REST = 90;
 const CORD_PULLED = 136;
-const SWING_RADIUS = 260;
-const MAX_ANGLE = 42;
+const SWING_RADIUS = 145;
+const MAX_ANGLE = 24;
 
 export function PullCord() {
   const { theme, toggle } = useTheme();

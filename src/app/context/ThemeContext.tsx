@@ -17,7 +17,7 @@ const light: Theme = {
   card: '#FFFFFF',
   profileCard: '#13101C',
   text: '#13101C',
-  muted: '#666666',
+  muted: '#55525D',
   border: '#13101C',
   shadow: (color = '#13101C') => `4px 4px 0 ${color}`,
   accent: '#C62828',

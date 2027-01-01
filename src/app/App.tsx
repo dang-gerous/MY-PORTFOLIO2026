@@ -11,18 +11,6 @@ import { PullCord } from './components/PullCord';
 import { AudioPlayer } from './components/AudioPlayer';
 import { useIsMobile } from './hooks/useIsMobile';
 
-function Divider() {
-  const { theme } = useTheme();
-  return (
-    <div style={{
-      height: '2px',
-      background: `repeating-linear-gradient(90deg, ${theme.border} 0px, ${theme.border} 12px, transparent 12px, transparent 24px)`,
-      opacity: theme.isDark ? 0.25 : 0.13,
-      margin: '0 0 16px 0',
-    }} />
-  );
-}
-
 function BackToTop() {
   const { theme } = useTheme();
   const [visible, setVisible] = useState(false);
@@ -81,8 +69,6 @@ function AppInner() {
   const compact = useIsMobile(1320);
   const [track,select]=useState(0);
   const [playing,setPlaying]=useState(false);
-  const [vectors,setVectors]=useState(false);
-  const math={vectors,toggle:()=>setVectors(v=>!v)};
   const hide=isMobile && playing;
   return <div className="portfolio" data-dark={theme.isDark} style={{
     '--paper':theme.bg,'--ink':theme.text,'--card':theme.card,'--red':theme.accent,
@@ -91,10 +77,10 @@ function AppInner() {
     <NavBar/>{!compact && <PullCord/>}
     <div hidden={hide}><AudioPlayer index={track} select={select}/><BackToTop/></div>
     <main>
-      <HeroSection track={track}/><Divider/>
-      <TimelineSection/><Divider/>
-      <WorkSection {...math}/><Divider/>
-      <PongSection {...math} onActive={setPlaying}/><Divider/>
+      <HeroSection track={track}/>
+      <TimelineSection/>
+      <WorkSection/>
+      <PongSection onActive={setPlaying}/>
       <ContactSection/>
     </main>
     <Footer/>

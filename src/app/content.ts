@@ -7,7 +7,7 @@ export const SOCIALS = {
 
 // Monthly edits: the listening row comes from the selected playlist track.
 export const NOW = {
-  building: 'StudyMate & weird UI physics toys',
+  building: 'StudyMate',
   into: 'Basketball, Hanoi coffee spots & late-night coding',
   sidequest: 'Balancing PTIT CS with shipping things I actually want to use',
 };

@@ -84,8 +84,8 @@ export function TimelineSection() {
   return <section className="chapter" id="timeline" style={{scrollMarginTop:72}} onKeyDown={e=>{
     if (e.key==='ArrowLeft'||e.key==='ArrowRight') { e.preventDefault(); select(active+(e.key==='ArrowRight'?1:-1)); }
   }}>
-    <div className="kicker">My journey</div><h2>A Life on the <em>Board</em></h2>
-    <div className="row"><button className="press" onClick={()=>select(active-1)}>&lt; Prev</button><button className="press" onClick={()=>select(active+1)}>Next &gt;</button></div>
+    <div className="timeline-heading"><h2>A life on the <em>board.</em></h2>
+    <div className="row"><button className="press" onClick={()=>select(active-1)}>&lt; Prev</button><button className="press" onClick={()=>select(active+1)}>Next &gt;</button></div></div>
     <div className="rail">
       {!isMobile && (
         <motion.div className="board" aria-hidden="true" initial={false}

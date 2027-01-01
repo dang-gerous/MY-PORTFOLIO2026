@@ -45,13 +45,12 @@ function Reaction({ label }: { label: string }) {
 
 export function ContactSection() {
   return <section id="contact" className="chapter" style={{ scrollMarginTop: 72 }}>
-    <div className="paper contact-card">
-      <div className="kicker">Open inbox / Hanoi, VN</div>
-      <h2>Say hi. <em>Let’s build.</em></h2>
+    <div className="contact-card">
+      <h2>Got an idea? <em>Let’s talk.</em></h2>
       <div className="row"><a className="email" href={`mailto:${EMAIL}`}><Mail size={19}/>{EMAIL}</a><CopyEmail toast/></div>
-      <div className="row">{intents.map(intent => <a className="press" key={intent} href={`mailto:${EMAIL}?subject=${encodeURIComponent(intent)}`}>{intent}</a>)}</div>
+      <details><summary>Start with a subject</summary><div className="row">{intents.map(intent => <a className="press" key={intent} href={`mailto:${EMAIL}?subject=${encodeURIComponent(intent)}`}>{intent}</a>)}</div></details>
       <div className="row socials">{Object.entries(SOCIALS).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}<ArrowUpRight size={15}/></a>)}
-        {RESUME_URL ? <a href={RESUME_URL}>View Resume</a> : <span>View Resume · coming soon</span>}
+        {RESUME_URL ? <a href={RESUME_URL}>View Resume</a> : null}
       </div>
       <div className="row reactions"><h3>Leave a Vibe</h3>{vibes.map(label => <Reaction key={label} label={label}/>)}<small>On this device</small></div>
     </div>

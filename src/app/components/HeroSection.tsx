@@ -1,8 +1,8 @@
 import { useEffect, useState, type PointerEvent } from 'react';
-import { ArrowDownRight, ArrowUpRight, Camera, ChevronLeft, ChevronRight, GraduationCap, Headphones, Mail, MapPin, Radio, Terminal, User, Wrench, Zap, Flag } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Headphones, Mail, MapPin, Terminal, Hammer, Github, Linkedin } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { EMAIL, INTERESTS, NOW, PLAYLIST, SKILL_CATEGORIES, SOCIALS } from '../content';
-import { copyEmail, CopyEmail } from './ContactSection';
+import { copyEmail } from './ContactSection';
 import portrait from '../../imports/portrait.jpg';
 import school from '../../imports/image.png';
 import university from '../../imports/image-1.png';
@@ -21,7 +21,7 @@ function HanoiClock() {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
-  return <div className="hanoi"><strong><MapPin size={16}/> Hanoi, Vietnam</strong>
+  return <div className="hanoi">Hanoi, Vietnam
     <time>{now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' })} ICT</time></div>;
 }
 
@@ -33,8 +33,9 @@ function Sticker() {
   </svg>;
 }
 
-const commands = ['whoami', 'skills', 'hobbies', 'playlist', 'play pong', 'coffee', 'clear'];
+const commands = ['whoami', 'skills', 'hobbies', 'now', 'playlist', 'play pong', 'coffee', 'clear'];
 function TerminalSkills({ track }: { track: number }) {
+  const [help, setHelp] = useState(false);
   const [input, setInput] = useState('');
   const [output, setOutput] = useState('');
   const [showSkills, setShowSkills] = useState(true);
@@ -43,10 +44,12 @@ function TerminalSkills({ track }: { track: number }) {
     setInput('');
     if (!cmd) return;
     switch (cmd) {
-      case 'clear': setShowSkills(false); setOutput(''); break;
+      case 'help': setHelp(true); setOutput(''); break;
+      case 'clear': setHelp(false); setShowSkills(false); setOutput(''); break;
       case 'skills': setShowSkills(true); setOutput(''); break;
       case 'whoami': setOutput('Phan Khánh Đăng / CS student at PTIT / Hanoi'); break;
       case 'hobbies': setOutput(INTERESTS.join(' · ')); break;
+      case 'now': setOutput(`Building: ${NOW.building}\nInto: ${NOW.into}\nSidequest: ${NOW.sidequest}`); break;
       case 'playlist': setOutput(PLAYLIST.map((t,i) => `${i === track ? '> ' : ''}${t.title} — ${t.artist}`).join('\n')); break;
       case 'play pong': document.getElementById('game')?.scrollIntoView(); setOutput('First to 3 wins.'); break;
       case 'coffee': {
@@ -54,18 +57,20 @@ function TerminalSkills({ track }: { track: number }) {
         confetti({ particleCount: 72, spread: 80, disableForReducedMotion: true });
         setOutput(await copied ? `Copied! ${EMAIL}` : EMAIL); break;
       }
-      default: setOutput('Unknown command. Try one below.');
+      default: setOutput('Unknown command. Type help for commands.');
     }
   };
   return <article className="paper terminal" id="skills">
     <h3><Terminal/>Tech Skills<span aria-hidden="true"><i/><i/><i/></span></h3>
     <div className="shell">
       {showSkills && SKILL_CATEGORIES.map(cat => <div className="skill-line" key={cat.prefix}>
-        <span>{cat.prefix}</span><div>{cat.skills.map(skill => <b key={skill} style={{ color: cat.color, background: `${cat.color}14`, borderColor: `${cat.color}55` }}>{skill}</b>)}</div>
+        <span>{cat.prefix}</span><div>{cat.skills.map(skill => <b key={skill} style={{ color: cat.color, background: `${cat.color}14`, borderColor: `transparent` }}>{skill}</b>)}</div>
       </div>)}
       <output aria-live="polite">{output}</output>
-      <form onSubmit={e => { e.preventDefault(); run(input); }}><span>dang@ptit:~$</span><input aria-label="Terminal command" placeholder="type a command…" autoComplete="off" spellCheck={false} value={input} onChange={e => setInput(e.target.value)}/></form>
-      <div className="commands">{commands.map(cmd => <button key={cmd} onClick={() => run(cmd)}>{cmd}</button>)}</div>
+      <form onSubmit={e => { e.preventDefault(); run(input); }}><span>dang@ptit:~$</span><input aria-label="Terminal command" placeholder="type a command…" autoComplete="off" spellCheck={false} value={input} onChange={e => setInput(e.target.value)}/>
+        <button type="button" aria-expanded={help} onClick={() => setHelp(!help)}>help</button>
+      </form>
+      {help && <div className="commands">{commands.map(cmd => <button key={cmd} onClick={() => run(cmd)}>{cmd}</button>)}</div>}
     </div>
   </article>;
 }
@@ -81,8 +86,8 @@ function SmartStack() {
     if (start !== null && Math.abs(e.clientX - start) > 42) move(e.clientX < start ? 1 : -1);
     reset();
   }
-  return <article className="paper gallery" id="gallery">
-    <h3><Camera/>Beyond Code<small aria-live="polite">{index + 1} / {n}</small></h3>
+  return <article className="gallery" id="gallery">
+    <h3>Beyond Code<small aria-live="polite">{index + 1} / {n}</small></h3>
     <div className="stack" style={{ touchAction: 'pan-y' }}
       onPointerDown={e => { if (e.isPrimary) { e.currentTarget.setPointerCapture(e.pointerId); setStart(e.clientX); } }}
       onPointerMove={e => { if (start !== null) setDrag(e.clientX - start); }} onPointerUp={finish} onPointerCancel={reset}>
@@ -101,31 +106,45 @@ function SmartStack() {
 }
 
 export function HeroSection({ track }: { track: number }) {
-  return <section id="hero" style={{ scrollMarginTop: 72 }}>
-    <header className="masthead"><h1>Phan Khánh <em>Đăng<svg aria-hidden="true" viewBox="0 0 200 16" fill="none" preserveAspectRatio="none"><path d="M4 12Q78 -2 196 6Q119 5 52 14" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg></em></h1><Sticker/><HanoiClock/></header>
-    <div className="bento">
-      <article className="paper portrait"><img src={portrait} alt="Phan Khánh Đăng" fetchPriority="high"/>
-        <span className="online"><i/>Online</span>
-        <div><strong>CS Student & Maker</strong><a href={SOCIALS.GitHub} target="_blank" rel="noreferrer">@dang-gerous <ArrowUpRight size={15}/></a></div>
-      </article>
-      <article className="paper about" id="about"><h3><User/>About Me</h3>
-        <h2>Hey, I’m Đăng!</h2>
-        <p>I’m a CS student at <strong>PTIT</strong> in Hanoi. I build things I wish I had, usually way past midnight.</p>
-        <p>When I’m not tweaking a button’s bounce, I’m shooting hoops, hunting down good coffee, or negotiating with my cat.</p>
-        <div className="interests">{INTERESTS.map(item => <span key={item}>{item}</span>)}</div>
-      </article>
-      <SmartStack/>
-      <article className="paper education" id="education"><h3><GraduationCap/>Education</h3>
-        <div><img src={school} alt="Phan Dinh Phung HS"/><div><strong>Phan Dinh Phung HS</strong><small>High school · Hanoi</small><span>Graduated 2025</span></div></div>
-        <div><img src={university} alt="PTIT"/><div><strong>Computer Science</strong><small>B.Sc. at PTIT · 2025 – 2030</small><span>2nd year · 3.4 GPA</span></div></div>
-        <a className="press primary" href="#contact">Open to Internships & Collabs <ArrowDownRight size={16}/></a>
-      </article>
+  return <>
+    <section id="hero" style={{scrollMarginTop:72}}>
+      <header className="masthead">
+        <div className="intro">
+          <h1>Hey, I’m <em>Đăng<svg aria-hidden="true" viewBox="0 0 200 16" fill="none" preserveAspectRatio="none"><path d="M4 12Q78 -2 196 6Q119 5 52 14" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg></em>.</h1>
+          <p>I’m a CS student in Hanoi. I build things for fun, out of curiosity, and sometimes because I can’t sleep.</p>
+          <div className="row intro-links">
+            <a href={SOCIALS.GitHub} target="_blank" rel="noreferrer"><Github size={18}/>GitHub<ArrowUpRight size={14}/></a>
+            <a href={SOCIALS.LinkedIn} target="_blank" rel="noreferrer"><Linkedin size={18}/>LinkedIn<ArrowUpRight size={14}/></a>
+            <a href={`mailto:${EMAIL}`}><Mail size={18}/>Email<ArrowUpRight size={14}/></a>
+          </div>
+        </div>
+        <figure className="portrait">
+          <img src={portrait} alt="Phan Khánh Đăng"/>
+          <figcaption>Phan Khánh Đăng</figcaption><Sticker/>
+        </figure>
+      </header>
+      <div className="now" id="now">
+        <div><Hammer/><div><b>Currently building</b>{NOW.building}</div></div>
+        <div><Headphones/><div><b>Listening to</b>{PLAYLIST[track].title}</div></div>
+        <div><MapPin/><div><b>Based in</b><HanoiClock/></div></div>
+      </div>
+    </section>
+    <section className="chapter" id="about">
+      <div className="about-grid">
+        <div>
+          <h2>A little about <em>me.</em></h2>
+          <p>Between classes at PTIT, I’m usually shooting hoops, looking for good coffee, or negotiating with my cat.</p>
+          <div className="interests">{INTERESTS.map(item => <span key={item}>{item}</span>)}</div>
+          <div className="education" id="education">
+            <h3>Education</h3>
+            <div><img src={university} alt="PTIT"/><div><strong>PTIT · Computer Science</strong><small>2025 – 2030 · 2nd year · 3.4 GPA</small></div></div>
+            <div><img src={school} alt="Phan Dinh Phung HS"/><div><strong>Phan Dinh Phung High School</strong><small>Hanoi · Graduated 2025</small></div></div>
+            <a href="#contact">Open to internships & collabs <ArrowDownRight size={16}/></a>
+          </div>
+        </div>
+        <SmartStack/>
+      </div>
       <TerminalSkills track={track}/>
-      <article className="paper now" id="now"><h3><Radio/>Now / Currently</h3>
-        {([['Building', NOW.building, Wrench], ['Listening to', PLAYLIST[track].title, Headphones], ['Into right now', NOW.into, Zap], ['Sidequest', NOW.sidequest, Flag]] as const).map(([label, value, Icon]) =>
-          <div key={label}><Icon size={17}/><div><b>{label}</b><p>{value}</p></div></div>)}
-      </article>
-      <div className="paper online-links row"><h3>Find me online</h3>{Object.entries(SOCIALS).map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={15}/></a>)}<a href={`mailto:${EMAIL}`}><Mail size={16}/>Email</a><CopyEmail/></div>
-    </div>
-  </section>;
+    </section>
+  </>;
 }

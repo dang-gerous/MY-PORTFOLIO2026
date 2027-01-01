@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { useIsMobile } from '../hooks/useIsMobile';
-import { MathToggle, type Vectors } from './WorkSection';
 import { CopyEmail } from './ContactSection';
 const CANVAS_SIZE = 480;
 const CX = CANVAS_SIZE / 2;
@@ -33,13 +32,9 @@ function streak() {
     return 0;
   }
 }
-export function PongSection({
-  vectors,
-  toggle,
-  onActive
-}: Vectors & {
-  onActive: (active: boolean) => void;
-}) {
+export function PongSection({ onActive }: { onActive: (active: boolean) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const [vectors, setVectors] = useState(false);
   const {
     theme
   } = useTheme();
@@ -370,8 +365,25 @@ export function PongSection({
   return <section id="game" className="chapter" style={{
     scrollMarginTop: 72
   }}>
-    <div className="kicker">Mini game / First to 3</div><h2>Play Circular <em>Pong</em></h2>
-    <div className="game-layout">
+    <div className="game-intro">
+      <div>
+        <div className="kicker">Playground</div>
+        <h2>Circular <em>Pong.</em></h2>
+        <p>Take on DangBot or a friend. First to three wins.</p>
+        <button className="press primary" aria-expanded={expanded} aria-controls="pong-controls" onClick={() => {
+          if (expanded) reset(false);
+          setExpanded(!expanded);
+        }}>{expanded ? 'Close game' : 'Play game'}</button>
+      </div>
+      {!expanded && <svg viewBox="0 0 180 180" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle cx="90" cy="90" r="82" strokeWidth="1.5"/>
+        <path d="M8 90h164" strokeDasharray="4 5"/>
+        <path d="M35 29Q53 12 78 9" strokeWidth="10" strokeLinecap="round"/>
+        <path d="M103 171Q130 167 148 148" stroke="var(--red)" strokeWidth="10" strokeLinecap="round"/>
+        <circle cx="112" cy="60" r="7" fill="var(--red)" stroke="none"/>
+      </svg>}
+    </div>
+    <div id="pong-controls" className="game-layout" hidden={!expanded}>
       <div className="paper controls">
         <h3>{solo ? '1P vs DangBot' : '2P Local'}</h3>
         <div className="row" role="group" aria-label="Players">
@@ -399,7 +411,7 @@ export function PongSection({
                 opacity: j % 2 === 0 || !i && solo ? .25 : 1
               }} data-active={pressed[keys[i * 2 + (j === 1 ? 0 : 1)]] && j % 2 === 1}>{label}</kbd>)}</div></div>)}</div>}
         <small>{isMobile ? "Hold the left or right side of your arc to move." : solo ? "You’re on the bottom. Move with ← and →." : "A / D on top · ← / → below"}</small>
-        <MathToggle vectors={vectors} toggle={toggle} />{vectors && <small>Blue: velocity · Gold: inward normal on bounce</small>}
+        <button className="press" aria-pressed={vectors} onClick={() => setVectors(!vectors)}>Show vector math</button>{vectors && <small>Blue: velocity · Gold: inward normal on bounce</small>}
       </div>
       <div className="playfield"><div className="arena">
         <canvas ref={canvasRef} width={CANVAS_SIZE} height={CANVAS_SIZE} aria-label="Circular Pong arena" style={{
@@ -433,5 +445,6 @@ export function PongSection({
         <div className="row"><button className="press" onClick={() => reset(true)}>Restart</button><button className="press" onClick={() => reset(false)}>End game</button></div></>}
       </div>
     </div>
+    <details><summary>Behind the physics</summary><p>I built the arena without a physics library. At 60 steps a second, I check where the ball meets the circle, reflect its velocity along the normal, then add spin from the moving paddle. Open the game and turn on vector math to see it in action.</p></details>
   </section>;
 }
