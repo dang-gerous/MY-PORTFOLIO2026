@@ -681,14 +681,16 @@ html {
 .email {
   font-weight: 700;
 }
-.socials span {
+.socials span,.reactions small {
   color: var(--muted);
   margin-left: auto;
 }
+#contact {
+  padding-bottom: 0;
+}
 .reactions {
-  justify-content: center;
   border-top: 1px solid var(--soft);
-  padding-top: 22px;
+  padding-block: 28px;
 }
 .reactions b {
   animation: pop .25s;
@@ -893,12 +895,7 @@ html {
     left: 14px;
     bottom: 18px;
   }
-  .reactions h3,.reactions small {
-    flex-basis: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .socials span {
+  .socials span,.reactions small {
     margin: 0;
   }
   .playfield {
