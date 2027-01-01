@@ -73,11 +73,11 @@ export function TimelineSection() {
     const m = milestones[i];
     return (
       <div className="milestone">
+        <time dateTime={m.year}>{m.year}</time>
         <article className="paper">
           <h3>{m.icon} {m.title}</h3>
           <p>{m.description}</p>
         </article>
-        <time dateTime={m.year}>{m.year}</time>
       </div>
     );
   };

@@ -671,9 +671,9 @@ html {
 .milestone time {
   display: block;
   width: fit-content;
-  margin: 3px 0 0 22px;
+  margin-left: 22px;
   padding: 4px 14px;
-  border-radius: 0 0 8px 8px;
+  border-radius: 8px 8px 0 0;
   background: var(--ink);
   color: var(--paper);
   font: 600 14px/1.5 var(--mono);
