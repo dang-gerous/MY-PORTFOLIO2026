@@ -37,17 +37,23 @@ function SkateboardSVG({ isDark }: { isDark: boolean }) {
 export function TimelineSection() {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
-  const [active, set] = useState(milestones.length - 1);
+  const [{ active, direction }, setPosition] = useState({ active: milestones.length - 1, direction: 0 });
+  const moveTo = (index: number) => {
+    setPosition(previous => previous.active === index ? previous : {
+      active: index,
+      direction: Math.sign(index - previous.active),
+    });
+  };
   const refs = useRef<(HTMLButtonElement|null)[]>([]);
   const reduced = useReducedMotion();
   const select = (i:number) => {
     const next = (i + milestones.length) % milestones.length;
-    set(next);
+    moveTo(next);
     refs.current[next]?.focus({preventScroll: !isMobile});
   };
   const card = (i:number) => {
     const m = milestones[i];
-    return <article className="paper"><h3>{m.icon} {m.year} · {m.title}</h3><p>{m.description}</p></article>;
+    return <article className="paper"><h3>{m.icon} {m.title}</h3><p>{m.description}</p></article>;
   };
   return <section className="chapter" id="timeline" style={{scrollMarginTop:72}} onKeyDown={e=>{
     if (e.key==='ArrowLeft'||e.key==='ArrowRight') { e.preventDefault(); select(active+(e.key==='ArrowRight'?1:-1)); }
@@ -55,10 +61,29 @@ export function TimelineSection() {
     <div className="kicker">My journey</div><h2>A Life on the <em>Board</em></h2>
     <div className="row"><button className="press" onClick={()=>select(active-1)}>&lt; Prev</button><button className="press" onClick={()=>select(active+1)}>Next &gt;</button></div>
     <div className="rail">
-      {!isMobile && <motion.div className="board" initial={false} animate={{left:`${active*100/(milestones.length-1)}%`}} transition={reduced?{duration:0}:{type:'spring',stiffness:180,damping:24}}><SkateboardSVG isDark={theme.isDark}/></motion.div>}
+      {!isMobile && (
+        <motion.div className="board" aria-hidden="true" initial={false}
+          animate={{ left: `${active * 100 / (milestones.length - 1)}%` }}
+          transition={{ duration: reduced ? 0 : 0.52, ease: [0.32, 0, 0.18, 1] }}>
+          <motion.div key={active}
+            animate={reduced || !direction ? {} : {
+              y: [0, -13, -5, 2, 0],
+              rotate: [0, -12 * direction, 5 * direction, -2 * direction, 0],
+            }}
+            transition={{ duration: 0.52, times: [0, 0.3, 0.65, 0.83, 1] }}>
+            <SkateboardSVG isDark={theme.isDark}/>
+          </motion.div>
+        </motion.div>
+      )}
       {milestones.map((m,i)=><div className="stop" key={m.title}>
-        <button ref={el=>{refs.current[i]=el;}} aria-label={`${m.year}: ${m.title}`} aria-pressed={active===i} onFocus={()=>set(i)} onMouseEnter={()=>!isMobile&&set(i)} onClick={()=>set(i)}>
-          {isMobile && active===i ? <SkateboardSVG isDark={theme.isDark}/> : <i/>}{!isMobile && <span>{m.year}</span>}
+        <button ref={el=>{refs.current[i]=el;}} aria-label={`${m.year}: ${m.title}`} aria-pressed={active===i} onFocus={()=>moveTo(i)} onMouseEnter={()=>!isMobile&&moveTo(i)} onClick={()=>moveTo(i)}>
+          {isMobile && active===i ? (
+            <motion.div className="mobile-board" aria-hidden="true"
+              layoutId={reduced ? undefined : 'timeline-board'}
+              transition={{ type: 'spring', stiffness: 230, damping: 24 }}>
+              <SkateboardSVG isDark={theme.isDark}/>
+            </motion.div>
+          ) : <i/>}
         </button>{isMobile && card(i)}</div>)}
     </div>
     {!isMobile && <div aria-live="polite">{card(active)}</div>}

@@ -11,7 +11,7 @@ html {
   --soft: #13101c20;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.5 'Bricolage Grotesque',Arial,sans-serif;
+  font: 16px/1.5 var(--font-sans);
   min-height: 100vh;
 }
 .portfolio[data-dark=true] {
@@ -628,7 +628,7 @@ html {
   display: flex;
   justify-content: space-between;
   position: relative;
-  margin: 80px 35px 48px;
+  margin: 80px 35px 20px;
 }
 .rail:before {
   content: '';
@@ -642,6 +642,7 @@ html {
 .board {
   position: absolute;
   top: -23px;
+  pointer-events: none;
   transform: translateX(-50%);
 }
 .stop {
@@ -666,11 +667,6 @@ html {
 .stop [aria-pressed=true] i {
   background: var(--red);
   transform: scale(1.3);
-}
-.stop span {
-  position: absolute;
-  top: 44px;
-  font: 600 14px var(--mono);
 }
 #work article {
   margin-bottom: 24px;
@@ -1030,6 +1026,10 @@ html {
   }
   .stop article {
     flex: 1;
+  }
+  .mobile-board {
+    width: 44px;
+    pointer-events: none;
   }
   .stop svg {
     transform: rotate(90deg);

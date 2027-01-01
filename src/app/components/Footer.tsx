@@ -18,7 +18,6 @@ export function Footer() {
       backgroundColor: footerBg,
       color: '#F9F8F3',
       padding: '48px 28px 96px',
-      fontFamily: "'Bricolage Grotesque', sans-serif",
       transition: 'background-color 0.35s, border-color 0.35s',
     }}>
       <div style={{
