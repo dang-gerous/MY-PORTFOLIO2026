@@ -1,7 +1,7 @@
 import { ArrowUpRight, CirclePlay } from 'lucide-react';
 
 const repo = '';
-const demo = 'https://studymatee.tech/';
+const studyMateUrl = 'https://studymatee.tech/';
 const videoId = '47_aPGzQ9Hg';
 export const experiments = [
   { title: 'Systems / C++', text: 'Pathfinding on a tiny grid', url: '' },
@@ -14,10 +14,10 @@ export function WorkSection() {
     <h2>Things I’ve <em>built.</em></h2>
     <article className="paper study">
       <div>
-        <h3><img src="/logostudymate.png" width="44" alt=""/><a href={demo} target="_blank" rel="noreferrer">StudyMate</a></h3>
+        <h3><img src="/logostudymate.png" width="44" alt=""/><a href={studyMateUrl} target="_blank" rel="noreferrer">StudyMate</a></h3>
         <p>A platform where students connect, support each other, and achieve their goals through real-time interactive studying.</p>
         <div className="row study-actions">
-          <a className="press primary" href={demo} target="_blank" rel="noreferrer">Live Demo <ArrowUpRight size={16}/></a>
+          <a className="press primary" href={studyMateUrl} target="_blank" rel="noreferrer">Try it yourself <ArrowUpRight size={16}/></a>
           <a className="press" href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer"><CirclePlay size={16}/> Watch Video</a>
         </div>
         <details>
