@@ -230,8 +230,9 @@ html {
   font-size: clamp(19px,1.75vw,23px);
   line-height: 1.55;
 }
-.intro-links { justify-content: center; gap: 30px; }
-.intro-links a,.socials a { gap: 7px; font-weight: 600; }
+.intro-links { justify-content: center; gap: 28px; }
+.intro-links a { gap: 8px; font-weight: 600; line-height: 1.25; }
+.socials a { gap: 7px; font-weight: 600; }
 .intro-links svg:last-child { color: var(--red); }
 .portrait {
   position: relative;
