@@ -11,7 +11,7 @@ export function WorkSection() {
     <article className="paper study">
       <div>
         <h3><img src="/logostudymate.png" width="44" alt=""/>StudyMate</h3>
-        <p>The Ultimate Study Vibe.</p>
+        <p>A platform where students connect, support each other, and achieve their goals through real-time interactive studying.</p>
         <details>
           <summary>How I built it</summary>
           <p>My friends and I entered HackAIthon determined to see how far we could go. As we wrapped up a team meeting, an idea came to us: what if we made it easier for students to find someone to study with?</p>
