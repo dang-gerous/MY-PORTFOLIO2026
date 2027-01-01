@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Facebook, Github, Linkedin, Mail } from 'lucide-react';
+import { Check, Copy, Facebook, Github, Linkedin, Mail } from 'lucide-react';
 import { EMAIL, SOCIALS } from '../content';
 
 const RESUME_URL = '';
@@ -96,9 +96,7 @@ export function ContactSection() {
       <h2>Got an idea? <em>Let’s talk.</em></h2>
       <div className="row"><a className="email" href={`mailto:${EMAIL}`}><Mail size={19}/>{EMAIL}</a><CopyEmail toast/></div>
       <ContactIntents/>
-      <div className="row socials">{Object.entries(SOCIALS).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}<ArrowUpRight size={15}/></a>)}
-        {RESUME_URL ? <a href={RESUME_URL}>View Resume</a> : null}
-      </div>
+      {RESUME_URL && <div className="row socials"><a href={RESUME_URL}>View Resume</a></div>}
       <div className="row reactions"><h3>Leave a Vibe</h3>{vibes.map(label => <Reaction key={label} label={label}/>)}<small>On this device</small></div>
     </div>
   </section>;
