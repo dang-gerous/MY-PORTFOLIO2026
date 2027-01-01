@@ -563,7 +563,7 @@ html {
 .game-intro { grid-template-columns: 2fr 1fr; }
 .game-intro h2 { margin-bottom: 0; }
 .game-intro svg { width: min(100%,190px); justify-self: center; }
-#game details,.contact-card details { margin-top: 22px; }
+#game details { margin-top: 22px; }
 .controls,.playfield,.overlay {
   display: flex;
   flex-direction: column;
@@ -641,6 +641,52 @@ html {
 .contact-card .row {
   margin-top: 22px;
   gap: 16px;
+}
+.intent {
+  perspective: 700px;
+  min-width: 164px;
+  max-width: 100%;
+}
+.intent-flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .38s cubic-bezier(.22,.75,.3,1);
+}
+.intent[data-open=true] .intent-flip {
+  transform: rotateX(180deg);
+}
+.intent button,.intent-links {
+  grid-area: 1 / 1;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--line);
+  backface-visibility: hidden;
+}
+.intent button {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.intent-links {
+  display: flex;
+  transform: rotateX(180deg);
+  background: var(--ink);
+  color: var(--paper);
+  pointer-events: none;
+}
+.intent[data-open=true] .intent-links { pointer-events: auto; }
+.intent-links a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.intent-links a:hover,.intent-links a:focus-visible {
+  background: #c62828;
+  color: white;
+  outline-offset: -3px;
 }
 .email {
   font-weight: 700;

@@ -1,10 +1,57 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Facebook, Github, Linkedin, Mail } from 'lucide-react';
 import { EMAIL, SOCIALS } from '../content';
 
 const RESUME_URL = '';
 const intents = ['👋 Just Saying Hi', '🛠️ Build Something Together', '🏀 Coffee or Hoops in Hanoi'];
 const vibes = ['👋 Say hi', '🏀 Good game', '☕ Nice vibe'];
+const platforms = { GitHub: Github, LinkedIn: Linkedin, Facebook };
+
+function ContactIntents() {
+  const [active, setActive] = useState<string | null>(null);
+  const row = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const dismiss = (e: PointerEvent) => {
+      if (!row.current?.contains(e.target as Node)) setActive(null);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [active]);
+
+  return <div className="row" ref={row}>
+    {intents.map(intent => {
+      const open = active === intent;
+      return <div key={intent} className="intent" data-open={open}
+        onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(intent); }}
+        onPointerLeave={e => {
+          if (e.pointerType === 'mouse' && !e.currentTarget.querySelector(':focus-visible')) setActive(null);
+        }}
+        onBlur={e => {
+          if (!e.currentTarget.contains(e.relatedTarget) && open) setActive(null);
+        }}
+        onKeyDown={e => {
+          if (e.key === 'Escape') {
+            setActive(null);
+            e.currentTarget.querySelector('button')?.focus();
+          }
+        }}>
+        <div className="intent-flip">
+          <button aria-expanded={open} onClick={() => setActive(intent)}>{intent}</button>
+          <div className="intent-links" role="group" aria-label={intent} aria-hidden={!open}>
+            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(intent)}`} tabIndex={open ? 0 : -1}
+              aria-label={`Email: ${intent}`} title="Email"><Mail size={18}/></a>
+            {Object.entries(platforms).map(([name, Icon]) =>
+              <a key={name} href={SOCIALS[name as keyof typeof SOCIALS]} target="_blank" rel="noreferrer"
+                tabIndex={open ? 0 : -1} aria-label={name} title={name}><Icon size={18}/></a>
+            )}
+          </div>
+        </div>
+      </div>;
+    })}
+  </div>;
+}
 
 export async function copyEmail() {
   try {
@@ -48,7 +95,7 @@ export function ContactSection() {
     <div className="contact-card">
       <h2>Got an idea? <em>Let’s talk.</em></h2>
       <div className="row"><a className="email" href={`mailto:${EMAIL}`}><Mail size={19}/>{EMAIL}</a><CopyEmail toast/></div>
-      <details><summary>Start with a subject</summary><div className="row">{intents.map(intent => <a className="press" key={intent} href={`mailto:${EMAIL}?subject=${encodeURIComponent(intent)}`}>{intent}</a>)}</div></details>
+      <ContactIntents/>
       <div className="row socials">{Object.entries(SOCIALS).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}<ArrowUpRight size={15}/></a>)}
         {RESUME_URL ? <a href={RESUME_URL}>View Resume</a> : null}
       </div>
