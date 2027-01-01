@@ -551,6 +551,8 @@ html {
   align-items: center;
 }
 .study { margin-bottom: 48px; }
+.study h3 a:hover { color: var(--red); }
+.study-actions { gap: 14px; margin-bottom: 22px; }
 .study iframe { width: 100%; aspect-ratio: 16/9; border-radius: 8px; }
 .study p,.game-intro p { font-size: 18px; margin-bottom: 20px; }
 .chapter summary { color: var(--red); font-weight: 600; width: fit-content; }
