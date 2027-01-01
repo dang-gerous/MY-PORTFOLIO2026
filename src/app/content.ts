@@ -1,5 +1,6 @@
 export const EMAIL = 'phankhanhdang2007@gmail.com';
 export const SOCIALS = {
+  Discord: '',
   GitHub: 'https://github.com/dang-gerous',
   LinkedIn: 'https://www.linkedin.com/in/phan-khanh-dang-54a7703a5/',
   Facebook: 'https://www.facebook.com/phan.khanh.ang.101587/',

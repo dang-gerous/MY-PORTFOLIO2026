@@ -652,41 +652,31 @@ html {
   transform-style: preserve-3d;
   transition: transform .38s cubic-bezier(.22,.75,.3,1);
 }
-.intent[data-open=true] .intent-flip {
+.intent:hover .intent-flip,.intent:focus-visible .intent-flip {
   transform: rotateX(180deg);
 }
-.intent button,.intent-links {
+.intent[aria-disabled=true] { cursor: not-allowed; }
+.intent-front,.intent-back {
   grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
   border: 2px solid var(--line);
   border-radius: 9px;
   background: var(--card);
   box-shadow: 2px 2px 0 var(--line);
   backface-visibility: hidden;
+  pointer-events: none;
 }
-.intent button {
-  padding: 8px 14px;
-  font-size: 14px;
-  font-weight: 700;
-}
-.intent-links {
-  display: flex;
+.intent-back {
   transform: rotateX(180deg);
   background: var(--ink);
   color: var(--paper);
-  pointer-events: none;
-}
-.intent[data-open=true] .intent-links { pointer-events: auto; }
-.intent-links a {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-}
-.intent-links a:hover,.intent-links a:focus-visible {
-  background: #c62828;
-  color: white;
-  outline-offset: -3px;
 }
 .email {
   font-weight: 700;

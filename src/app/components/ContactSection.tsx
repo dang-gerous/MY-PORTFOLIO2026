@@ -1,55 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Facebook, Github, Linkedin, Mail } from 'lucide-react';
+import { Check, Copy, Facebook, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { EMAIL, SOCIALS } from '../content';
 
 const RESUME_URL = '';
-const intents = ['👋 Just Saying Hi', '🛠️ Build Something Together', '🏀 Coffee or Hoops in Hanoi'];
+const intents = [
+  { label: '👋 Just Saying Hi', platform: 'Facebook', icon: Facebook, href: SOCIALS.Facebook },
+  { label: '🛠️ Build Something Together', platform: 'Discord', icon: MessageCircle, href: SOCIALS.Discord },
+  { label: 'Internships', platform: 'LinkedIn', icon: Linkedin, href: SOCIALS.LinkedIn },
+];
 const vibes = ['👋 Say hi', '🏀 Good game', '☕ Nice vibe'];
-const platforms = { GitHub: Github, LinkedIn: Linkedin, Facebook };
 
 function ContactIntents() {
-  const [active, setActive] = useState<string | null>(null);
-  const row = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!active) return;
-    const dismiss = (e: PointerEvent) => {
-      if (!row.current?.contains(e.target as Node)) setActive(null);
-    };
-    document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
-  }, [active]);
-
-  return <div className="row" ref={row}>
-    {intents.map(intent => {
-      const open = active === intent;
-      return <div key={intent} className="intent" data-open={open}
-        onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(intent); }}
-        onPointerLeave={e => {
-          if (e.pointerType === 'mouse' && !e.currentTarget.querySelector(':focus-visible')) setActive(null);
-        }}
-        onBlur={e => {
-          if (!e.currentTarget.contains(e.relatedTarget) && open) setActive(null);
-        }}
-        onKeyDown={e => {
-          if (e.key === 'Escape') {
-            setActive(null);
-            e.currentTarget.querySelector('button')?.focus();
-          }
-        }}>
-        <div className="intent-flip">
-          <button aria-expanded={open} onClick={() => setActive(intent)}>{intent}</button>
-          <div className="intent-links" role="group" aria-label={intent} aria-hidden={!open}>
-            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(intent)}`} tabIndex={open ? 0 : -1}
-              aria-label={`Email: ${intent}`} title="Email"><Mail size={18}/></a>
-            {Object.entries(platforms).map(([name, Icon]) =>
-              <a key={name} href={SOCIALS[name as keyof typeof SOCIALS]} target="_blank" rel="noreferrer"
-                tabIndex={open ? 0 : -1} aria-label={name} title={name}><Icon size={18}/></a>
-            )}
-          </div>
-        </div>
-      </div>;
-    })}
+  return <div className="row">
+    {intents.map(({ label, platform, icon: Icon, href }) => (
+      <a key={platform} className="intent" href={href || undefined}
+        target={href ? '_blank' : undefined} rel="noreferrer"
+        aria-disabled={!href} aria-label={`${label} on ${platform}${href ? '' : ' (coming soon)'}`}>
+        <span className="intent-flip">
+          <span className="intent-front">{label}</span>
+          <span className="intent-back"><Icon size={18}/>{platform}{!href && ' · coming soon'}</span>
+        </span>
+      </a>
+    ))}
   </div>;
 }
 
