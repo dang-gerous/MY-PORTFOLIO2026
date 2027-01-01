@@ -1,4 +1,4 @@
-import { ArrowUpRight, CirclePlay } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 const repo = '';
 const studyMateUrl = 'https://studymatee.tech/';
@@ -18,7 +18,6 @@ export function WorkSection() {
         <p>A platform where students connect, support each other, and achieve their goals through real-time interactive studying.</p>
         <div className="row study-actions">
           <a className="press primary" href={studyMateUrl} target="_blank" rel="noreferrer">Try it yourself <ArrowUpRight size={16}/></a>
-          <a className="press" href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer"><CirclePlay size={16}/> Watch Video</a>
         </div>
         <details>
           <summary>How I built it</summary>
