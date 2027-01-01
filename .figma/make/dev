@@ -1,4 +1,6 @@
 #!/bin/sh
 set -eu
 
-exec node node_modules/vite/bin/vite.js --host 0.0.0.0 --port "${PORT:?PORT is required}" --strictPort
+# Rebuild optimized dependencies locally: Vite cannot rename a restored
+# cache across filesystem layers when a new import is discovered.
+exec node node_modules/vite/bin/vite.js --force --host 0.0.0.0 --port "${PORT:?PORT is required}" --strictPort
