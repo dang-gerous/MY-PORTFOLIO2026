@@ -1,5 +1,5 @@
 import { useEffect, useState, type PointerEvent } from 'react';
-import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Headphones, Mail, MapPin, Terminal, Hammer, Github, Linkedin } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Headphones, Facebook, MapPin, Terminal, Hammer, Github, Linkedin } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { EMAIL, INTERESTS, NOW, PLAYLIST, SKILL_CATEGORIES, SOCIALS } from '../content';
 import { copyEmail } from './ContactSection';
@@ -119,7 +119,7 @@ export function HeroSection({ track }: { track: number }) {
           <div className="row intro-links">
             <a href={SOCIALS.GitHub} target="_blank" rel="noreferrer"><Github size={18}/>GitHub<ArrowUpRight size={14}/></a>
             <a href={SOCIALS.LinkedIn} target="_blank" rel="noreferrer"><Linkedin size={18}/>LinkedIn<ArrowUpRight size={14}/></a>
-            <a href={`mailto:${EMAIL}`}><Mail size={18}/>Email<ArrowUpRight size={14}/></a>
+            <a href={SOCIALS.Facebook} target="_blank" rel="noreferrer"><Facebook size={18}/>Facebook<ArrowUpRight size={14}/></a>
           </div>
         </div>
         <figure className="portrait">
