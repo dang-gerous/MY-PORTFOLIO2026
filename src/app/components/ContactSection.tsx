@@ -1,23 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { BriefcaseBusiness, Check, Copy, Facebook, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { Check, Copy, Facebook, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { EMAIL, SOCIALS } from '../content';
 
 const RESUME_URL = '';
 const intents = [
   { label: '👋 Just Saying Hi', platform: 'Facebook', icon: Facebook, href: SOCIALS.Facebook },
   { label: '🛠️ Build Something Together', platform: 'Discord', icon: MessageCircle, href: SOCIALS.Discord },
-  { label: 'Internships and Offers', frontIcon: BriefcaseBusiness, platform: 'LinkedIn', icon: Linkedin, href: SOCIALS.LinkedIn },
+  { label: '💼 Internships and Offers', platform: 'LinkedIn', icon: Linkedin, href: SOCIALS.LinkedIn },
 ];
 const vibes = ['👋 Say hi', '🏀 Good game', '☕ Nice vibe'];
 
 function ContactIntents() {
   return <div className="row">
-    {intents.map(({ label, frontIcon: FrontIcon, platform, icon: Icon, href }) => (
+    {intents.map(({ label, platform, icon: Icon, href }) => (
       <a key={platform} className="intent" href={href || undefined}
         target={href ? '_blank' : undefined} rel="noreferrer"
         aria-disabled={!href} aria-label={`${label} on ${platform}${href ? '' : ' (coming soon)'}`}>
         <span className="intent-flip">
-          <span className="intent-front">{FrontIcon && <FrontIcon size={17} aria-hidden="true"/>}{label}</span>
+          <span className="intent-front">{label}</span>
           <span className="intent-back"><Icon size={18}/>{platform}{!href && ' · coming soon'}</span>
         </span>
       </a>
