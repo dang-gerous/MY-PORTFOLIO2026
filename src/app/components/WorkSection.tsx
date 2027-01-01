@@ -14,9 +14,8 @@ export function WorkSection() {
         <p>Finding a study partner shouldn’t be harder than studying.</p>
         <details>
           <summary>How I built it</summary>
-          <small>Shipped: Auth & profiles, partner matching, study rooms.</small>
-          <p>I wanted a study buddy at PTIT without another round of “anyone free tonight?” in the group chat. I designed the screens in Figma, built them in React and wrote the matching logic in Node.js. Supabase handles accounts and profiles.</p>
-          <p>A match didn’t always turn into a session. Giving partners a shared study room helped them get started. Next up: keeping a Pomodoro timer in sync when someone joins halfway through.</p>
+          <p>My friends and I entered HackAIthon determined to see how far we could go. As we wrapped up a team meeting, an idea came to us: what if we made it easier for students to find someone to study with?</p>
+          <p>Your study buddy could be in your class or studying a completely different subject in another city. We started dreaming up AI features, study streaks and a leaderboard to keep people motivated. That’s when we started building StudyMate.</p>
           <div className="row">{repo && <a href={repo}>GitHub Repo ↗</a>}{demo && <a href={demo}>Live Demo ↗</a>}</div>
         </details>
       </div>
