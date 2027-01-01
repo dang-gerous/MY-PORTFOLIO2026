@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useIsMobile } from '../hooks/useIsMobile';
 
 const ACCENT = '#C62828';
+const travelTime = 0.52;
 
 const milestones = [
   { year: '2007', title: 'Born in Vietnam', description: 'Came into the world in Hanoi — the city of peace.', icon: '🍼' },
@@ -46,6 +47,23 @@ export function TimelineSection() {
   };
   const refs = useRef<(HTMLButtonElement|null)[]>([]);
   const reduced = useReducedMotion();
+  const flip = !reduced && direction !== 0 && active === milestones.length - 1;
+  const board = (
+    <motion.span
+      style={{ display: 'block', transformPerspective: 480 }}
+      animate={!flip ? {} : isMobile ? {
+        x: [0, -10, -8, 2, 0],
+        rotateY: [0, 65, 295, 360, 360],
+      } : {
+        y: [0, -25, -25, 2, 0],
+        rotateX: [0, 65, 295, 360, 360],
+        rotate: [0, -10, 6, -2, 0],
+      }}
+      transition={{ delay: travelTime, duration: 0.64, times: [0, 0.25, 0.65, 0.88, 1] }}
+    >
+      <SkateboardSVG isDark={theme.isDark}/>
+    </motion.span>
+  );
   const select = (i:number) => {
     const next = (i + milestones.length) % milestones.length;
     moveTo(next);
@@ -53,7 +71,15 @@ export function TimelineSection() {
   };
   const card = (i:number) => {
     const m = milestones[i];
-    return <article className="paper"><h3>{m.icon} {m.title}</h3><p>{m.description}</p></article>;
+    return (
+      <div className="milestone">
+        <article className="paper">
+          <h3>{m.icon} {m.title}</h3>
+          <p>{m.description}</p>
+        </article>
+        <time dateTime={m.year}>{m.year}</time>
+      </div>
+    );
   };
   return <section className="chapter" id="timeline" style={{scrollMarginTop:72}} onKeyDown={e=>{
     if (e.key==='ArrowLeft'||e.key==='ArrowRight') { e.preventDefault(); select(active+(e.key==='ArrowRight'?1:-1)); }
@@ -64,14 +90,14 @@ export function TimelineSection() {
       {!isMobile && (
         <motion.div className="board" aria-hidden="true" initial={false}
           animate={{ left: `${active * 100 / (milestones.length - 1)}%` }}
-          transition={{ duration: reduced ? 0 : 0.52, ease: [0.32, 0, 0.18, 1] }}>
+          transition={{ duration: reduced ? 0 : travelTime, ease: [0.32, 0, 0.18, 1] }}>
           <motion.div key={active}
             animate={reduced || !direction ? {} : {
               y: [0, -13, -5, 2, 0],
               rotate: [0, -12 * direction, 5 * direction, -2 * direction, 0],
             }}
-            transition={{ duration: 0.52, times: [0, 0.3, 0.65, 0.83, 1] }}>
-            <SkateboardSVG isDark={theme.isDark}/>
+            transition={{ duration: travelTime, times: [0, 0.3, 0.65, 0.83, 1] }}>
+            {board}
           </motion.div>
         </motion.div>
       )}
@@ -80,8 +106,8 @@ export function TimelineSection() {
           {isMobile && active===i ? (
             <motion.div className="mobile-board" aria-hidden="true"
               layoutId={reduced ? undefined : 'timeline-board'}
-              transition={{ type: 'spring', stiffness: 230, damping: 24 }}>
-              <SkateboardSVG isDark={theme.isDark}/>
+              transition={{ duration: travelTime, ease: [0.32, 0, 0.18, 1] }}>
+              {board}
             </motion.div>
           ) : <i/>}
         </button>{isMobile && card(i)}</div>)}
