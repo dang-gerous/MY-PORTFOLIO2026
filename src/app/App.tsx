@@ -7,7 +7,6 @@ import { WorkSection } from './components/WorkSection';
 import { PongSection } from './components/PongSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { PullCord } from './components/PullCord';
 import { AudioPlayer } from './components/AudioPlayer';
 import { useIsMobile } from './hooks/useIsMobile';
 
@@ -66,7 +65,6 @@ function AppInner() {
   const { theme } = useTheme();
   const isMobile = useIsMobile();
 
-  const compact = useIsMobile(1320);
   const [track,select]=useState(0);
   const [playing,setPlaying]=useState(false);
   const hide=isMobile && playing;
@@ -74,7 +72,7 @@ function AppInner() {
     '--paper':theme.bg,'--ink':theme.text,'--card':theme.card,'--red':theme.accent,
     '--muted':theme.muted,'--line':theme.border,'--hard':theme.shadow(),
   } as React.CSSProperties}>
-    <NavBar/>{!compact && <PullCord/>}
+    <NavBar/>
     <div hidden={hide}><AudioPlayer index={track} select={select}/><BackToTop/></div>
     <main>
       <HeroSection track={track}/>

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Search, X, Menu, ArrowDownRight } from 'lucide-react';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { INTERESTS, NOW, SKILL_CATEGORIES } from '../content';
-import { PixelToggle } from './PullCord';
+import { ThemeToggle } from './ThemeToggle';
 import { experiments } from './WorkSection';
 
 const links = { About: 'about', Work: 'work', Playground: 'game', Contact: 'contact' };
@@ -27,7 +27,6 @@ const normalize = (s: string) => s.trim().toLowerCase().normalize('NFD').replace
 
 export function NavBar() {
   const compact = useIsMobile(960);
-  const inlineBulb = useIsMobile(1320);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -79,7 +78,7 @@ export function NavBar() {
           </div>}
         </div>
       )}
-      {inlineBulb && <PixelToggle/>}
+      <ThemeToggle/>
       {compact && <button className="hamburger" aria-label="Toggle navigation" aria-expanded={menu} onClick={() => {
         close();
         setMenu(!menu);
