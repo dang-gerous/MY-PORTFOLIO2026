@@ -132,22 +132,14 @@ html {
   width: 38px;
   height: 38px;
   padding: 0;
+  border: 0;
   border-radius: 9px;
-  border: 1.5px solid transparent;
   background: transparent;
   color: var(--ink);
-  transition: transform .15s cubic-bezier(.22,1,.36,1), box-shadow .15s cubic-bezier(.22,1,.36,1), border-color .15s, background-color .15s, color .15s;
+  transition: color .18s ease;
 }
 .theme-toggle:hover {
-  background: var(--card);
-  border-color: var(--line);
-  box-shadow: 2px 2px 0 var(--line);
-  color: var(--ink);
-  transform: translate(-1px,-1px);
-}
-.theme-toggle:active {
-  transform: translate(1px,1px);
-  box-shadow: none;
+  color: var(--red);
 }
 .theme-icon-wrap {
   position: relative;
@@ -167,10 +159,10 @@ html {
   transform: rotate(0deg) scale(1);
 }
 .theme-toggle:hover .theme-icon-moon.is-active {
-  transform: rotate(-10deg) scale(1.04);
+  transform: rotate(-12deg);
 }
 .theme-toggle:hover .theme-icon-sun.is-active {
-  transform: rotate(45deg) scale(1.04);
+  transform: rotate(45deg);
 }
 .theme-accent {
   color: var(--red);
