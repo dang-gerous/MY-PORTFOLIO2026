@@ -1,22 +1,9 @@
-import { useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
   const isDark = theme.isDark;
   const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-  const lastHoverToggle = useRef(0);
-
-  const handlePointerEnter = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    lastHoverToggle.current = Date.now();
-    toggle();
-  };
-
-  const handleClick = () => {
-    if (Date.now() - lastHoverToggle.current < 300) return;
-    toggle();
-  };
 
   return (
     <button
@@ -25,8 +12,7 @@ export function ThemeToggle() {
       aria-label={label}
       aria-pressed={isDark}
       title={label}
-      onPointerEnter={handlePointerEnter}
-      onClick={handleClick}
+      onClick={toggle}
     >
       <span className="theme-icon-wrap" aria-hidden="true">
         {/* Light mode icon: minimal geometric crescent + crimson 4-point star */}
